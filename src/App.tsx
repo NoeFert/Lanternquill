@@ -2,8 +2,6 @@ import { Navigate, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Homepage from './pages/Homepage';
-import Tab2 from './pages/Tab2';
-import Tab3 from './pages/Tab3';
 import StoryDetail from './pages/StoryDetail';
 import ChapterEditor from './pages/ChapterEditor';
 
@@ -47,8 +45,6 @@ const App: React.FC = () => (
         <Route path="/stories" element={<Homepage />} />
         <Route path="/stories/:id" element={<StoryDetail />} />
         <Route path="/stories/:id/chapters/:chapterId" element={<ChapterEditor />} />
-        <Route path="/tab2" element={<Tab2 />} />
-        <Route path="/tab3" element={<Tab3 />} />
         <Route path="/" element={<Navigate to="/stories" replace />} />
       </IonRouterOutlet>
     </IonReactRouter>
