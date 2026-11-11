@@ -14,7 +14,8 @@
 - Vérifie que le code proposé correspond aux versions des librairies utilisées par l'app (voir `package.json`).
 
 ## Style
-- Nous sommes en phase 1 : on reste sur un wireframe, le CSS est gardé au minimum.
+- Nous sommes en phase 2 : ajout d'un style temporaire pour présenter un rendu intermédiaire, en attendant que la maquette Figma soit terminée.
+- Les variables de couleur, de taille et de padding sont regroupées dans le fichier global de variables `src/theme/variables.css`.
 
 ## Langue
 - Le code est écrit entièrement en anglais (noms de variables, fonctions, fichiers, etc.).

@@ -1,2 +1,31 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+:root {
+  /* Polices */
+  --ion-font-family: 'Crimson Text', serif;
+  --font-title: 'Libre Baskerville', serif;
+
+  /* Couleurs */
+  --color-dark-green: rgb(0, 48, 37);
+  --color-green: rgb(37, 123, 74);
+
+  /* Tailles de texte */
+  --font-size-xl: 50px;
+  --font-size-l: 2rem;
+  --font-size-m: 30px;
+  --font-size-s: 0.875rem;
+  --font-size-caption: 0.8em;
+
+  /* Espacements (padding, margin, gap) */
+  --space-xs: 8px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 40px;
+  --space-xxl: 48px;
+
+  /* Arrondis */
+  --radius-s: 4px;
+  --radius-m: 8px;
+}

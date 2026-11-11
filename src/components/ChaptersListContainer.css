@@ -1,8 +1,8 @@
 .chapters-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 16px;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
 }
 
 .chapter-card {
@@ -11,14 +11,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.875rem;
+  font-size: var(--font-size-s);
   border: 1px solid var(--ion-text-color);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
 }
 
 /* Espace qui sépare le chapitre le plus récent des autres */
 .chapter-card-latest {
-  margin-bottom: 40px;
+  margin-bottom: var(--space-xl);
 }
 
 .chapters-empty {

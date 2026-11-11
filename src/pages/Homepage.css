@@ -1,12 +1,12 @@
 .home-toolbar {
   --background: var(--ion-background-color);
-  --padding-start: 16px;
-  --padding-end: 8px;
-  padding-top: 24px;
+  --padding-start: var(--space-m);
+  --padding-end: var(--space-xs);
+  padding-top: var(--space-l);
 }
 
 .home-title {
-  font-size: 2rem;
+  font-size: var(--font-size-l);
   font-weight: 500;
   text-align: start;
 }
