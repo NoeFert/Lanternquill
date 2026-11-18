@@ -14,7 +14,7 @@ import {
   IonPopover,
   IonToolbar,
 } from '@ionic/react';
-import { createOutline, ellipsisVertical, list, removeOutline } from 'ionicons/icons';
+import { arrowBack, createOutline, ellipsisVertical, list, removeOutline } from 'ionicons/icons';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
@@ -88,10 +88,10 @@ const ChapterEditor: React.FC = () => {
       <IonHeader className="ion-no-border">
         <IonToolbar>
           <IonButtons slot="start">
-            <IonBackButton defaultHref={`/stories/${id}`} text="" />
+            <IonBackButton defaultHref={`/stories/${id}`} text="" icon={arrowBack} color="dark" />
           </IonButtons>
           <IonButtons slot="end">
-            <IonButton id="chapter-options" aria-label="Plus d'options">
+            <IonButton id="chapter-options" aria-label="Plus d'options" color="dark">
               <IonIcon slot="icon-only" icon={ellipsisVertical} />
             </IonButton>
           </IonButtons>
@@ -113,7 +113,7 @@ const ChapterEditor: React.FC = () => {
         {chapter && (
           <>
             {isEditing ? (
-              <h1>
+              <h1 className="chapter-heading">
                 <input
                   className="chapter-title"
                   defaultValue={chapter.title}
@@ -122,7 +122,7 @@ const ChapterEditor: React.FC = () => {
                 />
               </h1>
             ) : (
-              <h1>{chapter.title}</h1>
+              <h1 className="chapter-heading">{chapter.title}</h1>
             )}
             <EditorContent editor={editor} />
           </>
@@ -133,7 +133,7 @@ const ChapterEditor: React.FC = () => {
         <IonFooter className="ion-no-border">
           <div className="oracle-row">
             <IonMenuToggle menu="oracles" autoHide={false}>
-              <IonButton>Demander à l'oracle</IonButton>
+              <IonButton className="button-primary">Demander à l'oracle</IonButton>
             </IonMenuToggle>
           </div>
           <div className="editor-tools">

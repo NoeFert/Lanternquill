@@ -1,0 +1,25 @@
+/* Plein écran sur mobile */
+@media (max-width: 576px) {
+  .oracles-menu {
+    --width: 100%;
+  }
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--space-l);
+}
+
+.category-filter {
+  --color: var(--category-color);
+  border-color: var(--category-color);
+  font-family: var(--font-title);
+  text-transform: uppercase;
+}
+
+.category-filter.active {
+  --color: var(--color-white);
+  --background: var(--category-color);
+}

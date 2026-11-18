@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 export interface Story {
   id: string;
   title: string;
@@ -29,6 +31,11 @@ export const ORACLE_CATEGORIES = [
   { key: 'inspiration', label: 'Inspiration' },
 ] as const;
 export type OracleCategory = (typeof ORACLE_CATEGORIES)[number]['key'];
+
+// Donne à un élément la couleur de sa catégorie, utilisable en CSS via var(--category-color)
+export function categoryStyle(category: OracleCategory): CSSProperties {
+  return { '--category-color': `var(--color-${category})` } as CSSProperties;
+}
 
 export interface Oracle {
   id: string;

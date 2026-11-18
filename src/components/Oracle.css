@@ -1,9 +1,17 @@
-/* Entrées sur fond gris */
-.oracle-entries {
-  background: var(--ion-color-light);
+.oracle-card {
+  --background: var(--category-color);
+  --color: var(--ion-text-color);
+  margin: 0;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: var(--radius-s);
 }
 
-.oracle-entries ion-item {
-  --background: var(--ion-color-light);
-  --min-height: 32px;
+.oracle-card .favorite-button {
+  --color: var(--color-white);
+  position: absolute;
+  top: 0;
+  right: 0;
 }

@@ -9,11 +9,25 @@ http://ionicframework.com/docs/theming/ */
   /* Couleurs */
   --color-dark-green: rgb(0, 48, 37);
   --color-green: rgb(37, 123, 74);
+  --color-turquoise: rgb(106, 170, 152);
+  --color-dark-turquoise: rgb(39, 105, 94);
+  --color-beige: rgb(240, 233, 219);
+  --color-white: rgb(255, 255, 255);
+  --color-favorite: rgb(250, 215, 70);
+
+  /* Couleurs des catégories d'oracles */
+  --color-basic: rgb(120, 105, 105);
+  --color-storyline: rgb(106, 170, 152);
+  --color-world: rgb(40, 150, 40);
+  --color-characters: rgb(70, 70, 200);
+  --color-event: rgb(220, 150, 30);
+  --color-inspiration: rgb(190, 110, 110);
 
   /* Tailles de texte */
   --font-size-xl: 50px;
   --font-size-l: 2rem;
   --font-size-m: 30px;
+  --font-size-chapter-title: 1.375rem;
   --font-size-s: 0.875rem;
   --font-size-caption: 0.8em;
 
@@ -24,8 +38,12 @@ http://ionicframework.com/docs/theming/ */
   --space-l: 24px;
   --space-xl: 40px;
   --space-xxl: 48px;
+  --ion-padding: var(--space-l);
 
   /* Arrondis */
   --radius-s: 4px;
   --radius-m: 8px;
+
+  /* Ombres */
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }

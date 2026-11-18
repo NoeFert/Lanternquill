@@ -3,6 +3,12 @@
   outline: none;
 }
 
+.chapter-heading {
+  text-align: center;
+  font-size: var(--font-size-chapter-title);
+  color: var(--color-turquoise);
+}
+
 /* Champ de titre qui garde l'apparence du h1 qui l'entoure */
 .chapter-title {
   width: 100%;
@@ -11,6 +17,7 @@
   background: transparent;
   font: inherit;
   color: inherit;
+  text-align: inherit;
 }
 
 .oracle-row {
@@ -29,13 +36,15 @@
   flex-shrink: 0;
 }
 
-/* Citation / oracle : encadré gris */
+/* Citation / oracle : encadré beige (en attendant l'image de parchemin) */
 .tiptap blockquote {
-  margin: var(--space-m) 0;
-  padding: var(--space-s) var(--space-m);
-  background: var(--ion-color-light);
-  border: 1px solid var(--ion-color-medium);
+  margin: var(--space-l) 0;
+  padding: var(--space-m);
+  background: var(--color-beige);
+  color: var(--color-turquoise);
+  font-size: var(--font-size-s);
   border-radius: var(--radius-s);
+  box-shadow: var(--shadow);
 }
 
 .tiptap blockquote p {

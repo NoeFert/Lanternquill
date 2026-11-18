@@ -49,3 +49,16 @@ h2 {
     font-size: var(--font-size-xl);
     color: var(--color-dark-green);
 }
+
+ion-button.button-primary {
+    --background: var(--color-dark-turquoise);
+    --color: var(--color-white);
+}
+
+ion-button.button-secondary {
+    --background: var(--color-white);
+    --color: var(--color-dark-turquoise);
+    --border-width: 1px;
+    --border-style: solid;
+    --border-color: var(--color-dark-turquoise);
+}

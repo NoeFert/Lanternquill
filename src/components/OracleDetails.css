@@ -1,0 +1,12 @@
+.oracle-title {
+  font-size: var(--font-size-l);
+  color: var(--ion-text-color);
+}
+
+.oracle-result {
+  margin: var(--space-xl) 0 var(--space-l);
+  padding: var(--space-m);
+  border: 1px solid var(--ion-color-medium);
+  border-radius: var(--radius-m);
+  font-family: var(--font-title);
+}
