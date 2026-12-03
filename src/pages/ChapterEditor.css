@@ -5,8 +5,8 @@
 
 .chapter-heading {
   text-align: center;
-  font-size: var(--font-size-chapter-title);
-  color: var(--color-turquoise);
+  font-size: var(--font-size-title);
+  color: var(--color-dark-green);
 }
 
 /* Champ de titre qui garde l'apparence du h1 qui l'entoure */
@@ -40,11 +40,11 @@
 .tiptap blockquote {
   margin: var(--space-l) 0;
   padding: var(--space-m);
-  background: var(--color-beige);
-  color: var(--color-turquoise);
-  font-size: var(--font-size-s);
-  border-radius: var(--radius-s);
-  box-shadow: var(--shadow);
+  background: var(--gradient-beige);
+  color: var(--color-dark-green);
+  font-size: var(--font-size-small);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
 }
 
 .tiptap blockquote p {
@@ -55,6 +55,6 @@
 .tiptap blockquote p:last-child:not(:first-child) {
   margin-top: var(--space-xs);
   text-align: right;
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-xsmall);
   color: var(--ion-color-medium);
 }

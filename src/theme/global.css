@@ -1,3 +1,4 @@
+/* ----- Polices ----- */
 @font-face {
     font-family: 'Inter';
     src: url('./fonts/Inter.ttf');
@@ -23,35 +24,75 @@
     font-weight: 400 700;
 }
 
-h1, h2, h3, h4, h5, h6, ion-title, blockquote {
+/* ----- Styles texte ----- */
+body {
+    font-size: var(--font-size-text);
+}
+
+h1, h2, h3, h4, h5, h6, ion-title, .main-title {
     font-family: var(--font-title);
-    font-weight: 600;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text);
+}
+
+.main-title {
+    font-size: var(--font-size-main-title);
 }
 
 h1 {
-    font-size: var(--font-size-xl);
-    color: var(--color-dark-green);
+    font-size: var(--font-size-title);
 }
 
 h2 {
-    font-size: var(--font-size-m);
-    color: var(--color-green);
+    font-size: var(--font-size-section-title);
 }
 
-.home-title {
-    font-size: var(--font-size-xl);
-    color: var(--color-dark-green);
+.text {
+    font-weight: var(--font-weight-light);
+}
+
+.text-italic {
+    font-weight: var(--font-weight-light);
+    font-style: italic;
+}
+
+.indications {
+    font-size: var(--font-size-indications);
+    color: var(--color-parchment-dark);
+    text-transform: uppercase;
+}
+
+/* ----- Styles boutons ----- */
+ion-button.button-primary,
+ion-button.button-secondary {
+    --border-radius: var(--radius);
+    --padding-start: var(--space-l);
+    --padding-end: var(--space-l);
+    --box-shadow: none;
+    font-family: var(--font-title);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-text);
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 ion-button.button-primary {
-    --background: var(--color-dark-turquoise);
+    --background: var(--gradient-main);
     --color: var(--color-white);
 }
 
+/* Bordure en dégradé : fond blanc à l'intérieur, dégradé sous la bordure transparente */
 ion-button.button-secondary {
-    --background: var(--color-white);
-    --color: var(--color-dark-turquoise);
-    --border-width: 1px;
+    --background: linear-gradient(var(--color-white), var(--color-white)) padding-box, var(--gradient-main) border-box;
+    --color: var(--color-dark-green);
+    --border-width: 2px;
     --border-style: solid;
-    --border-color: var(--color-dark-turquoise);
+    --border-color: transparent;
+}
+
+/* ----- Styles cartes ----- */
+.parchment-card {
+    background: var(--gradient-beige);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
 }

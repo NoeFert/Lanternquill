@@ -2,21 +2,41 @@
 http://ionicframework.com/docs/theming/ */
 
 :root {
-  /* Polices */
-  --ion-font-family: 'Inter', sans-serif;
+  /* ----- Polices ----- */
+  --font-text: 'Inter', sans-serif;
   --font-title: 'Playfair Display', serif;
   --font-oracle: 'Baskervville', serif;
 
-  /* Couleurs */
-  --color-dark-green: rgb(0, 48, 37);
-  --color-green: rgb(37, 123, 74);
-  --color-turquoise: rgb(106, 170, 152);
-  --color-dark-turquoise: rgb(39, 105, 94);
-  --color-beige: rgb(240, 233, 219);
-  --color-white: rgb(255, 255, 255);
-  --color-favorite: rgb(250, 215, 70);
+  /* ----- Graisses ----- */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
 
-  /* Couleurs des catégories d'oracles */
+  /* ----- Tailles de texte ----- */
+  --font-size-main-title: 38px;
+  --font-size-title: 30px;
+  --font-size-section-title: 20px;
+  --font-size-card-title: 18px;
+  --font-size-text: 15px;
+  --font-size-small: 13px;
+  --font-size-indications: 12px;
+  --font-size-xsmall: 10px;
+
+  /* ----- Couleurs ----- */
+  --color-parchment-light: rgb(255, 253, 251);
+  --color-parchment-dark: rgb(163, 146, 114);
+  --color-dark-green: rgb(43, 99, 83);
+  --color-slate: rgb(34, 56, 62);
+  --color-favorite: rgb(217, 195, 104);
+  --color-book: rgb(101, 86, 75);
+  --color-text: rgb(0, 0, 0);
+  --color-white: rgb(255, 255, 255);
+
+  /* ----- Dégradés ----- */
+  --gradient-main: linear-gradient(rgb(43, 78, 99), rgb(92, 150, 95));
+  --gradient-beige: linear-gradient(rgb(243, 237, 226), rgb(238, 222, 193));
+
+  /* ----- Couleurs des catégories d'oracles ----- */
   --color-basic: rgb(120, 105, 105);
   --color-storyline: rgb(106, 170, 152);
   --color-world: rgb(40, 150, 40);
@@ -24,27 +44,31 @@ http://ionicframework.com/docs/theming/ */
   --color-event: rgb(220, 150, 30);
   --color-inspiration: rgb(190, 110, 110);
 
-  /* Tailles de texte */
-  --font-size-xl: 50px;
-  --font-size-l: 2rem;
-  --font-size-m: 30px;
-  --font-size-chapter-title: 1.375rem;
-  --font-size-s: 0.875rem;
-  --font-size-caption: 0.8em;
+  /* ----- Espacements (padding, margin, gap) ----- */
+  --space-xxs: 3px;
+  --space-xs: 5px;
+  --space-s: 10px;
+  --space-m: 14px;
+  --space-l: 21px;
+  --space-xl: 32px;
+  --space-xxl: 46px;
 
-  /* Espacements (padding, margin, gap) */
-  --space-xs: 8px;
-  --space-s: 12px;
-  --space-m: 16px;
-  --space-l: 24px;
-  --space-xl: 40px;
-  --space-xxl: 48px;
-  --ion-padding: var(--space-l);
+  /* ----- Arrondis ----- */
+  --radius: 9px;
+  --radius-round: 50px;
 
-  /* Arrondis */
-  --radius-s: 4px;
-  --radius-m: 8px;
+  /* ----- Ombres ----- */
+  --shadow-card: 0 7px 15px rgba(121, 119, 114, 0.2);
+  --shadow-popup: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --shadow-book:
+    0 7px 15px rgba(121, 119, 114, 0.2),
+    0 27px 27px rgba(121, 119, 114, 0.17),
+    0 60px 36px rgba(121, 119, 114, 0.1),
+    0 107px 43px rgba(121, 119, 114, 0.03);
 
-  /* Ombres */
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  /* ----- Thème Ionic ----- */
+  --ion-font-family: var(--font-text);
+  --ion-background-color: var(--color-parchment-light);
+  --ion-text-color: var(--color-text);
+  --ion-padding: var(--space-xl);
 }
