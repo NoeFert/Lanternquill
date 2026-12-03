@@ -14,8 +14,14 @@
 - Vérifie que le code proposé correspond aux versions des librairies utilisées par l'app (voir `package.json`).
 
 ## Style
-- Nous sommes en phase 2 : ajout d'un style temporaire pour présenter un rendu intermédiaire, en attendant que la maquette Figma soit terminée.
-- Les variables de couleur, de taille et de padding sont regroupées dans le fichier global de variables `src/theme/variables.css`.
+- Nous sommes en phase 3 : intégration de la maquette Figma.
+- Toutes les variables (couleurs, marges, paddings, arrondis des angles, types de textes, etc.) sont centralisées et triées dans `src/theme/variables.css`.
+- Les styles globaux, réutilisables dans plusieurs zones du site, sont regroupés dans `src/theme/global.css`.
+- Dans chaque fichier CSS, les styles sont triés par catégorie avec des commentaires de séparation, par exemple :
+  ```css
+  /* ----- Styles boutons ----- */
+  /* ----- Styles texte ----- */
+  ```
 
 ## Langue
 - Le code est écrit entièrement en anglais (noms de variables, fonctions, fichiers, etc.).

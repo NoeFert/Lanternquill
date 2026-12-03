@@ -1,33 +1,26 @@
 @font-face {
-    font-family: 'Crimson Text';
-    src: url('./fonts/CrimsonText-Regular.ttf');
-    font-weight: 400;
+    font-family: 'Inter';
+    src: url('./fonts/Inter.ttf');
+    font-weight: 100 900;
 }
 
 @font-face {
-    font-family: 'Crimson Text';
-    src: url('./fonts/CrimsonText-Italic.ttf');
-    font-weight: 400;
+    font-family: 'Inter';
+    src: url('./fonts/Inter-Italic.ttf');
+    font-weight: 100 900;
     font-style: italic;
 }
 
 @font-face {
-    font-family: 'Crimson Text';
-    src: url('./fonts/CrimsonText-Bold.ttf');
-    font-weight: 700;
+    font-family: 'Playfair Display';
+    src: url('./fonts/PlayfairDisplay.ttf');
+    font-weight: 400 900;
 }
 
 @font-face {
-    font-family: 'Crimson Text';
-    src: url('./fonts/CrimsonText-BoldItalic.ttf');
-    font-weight: 700;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: 'Libre Baskerville';
-    src: url('./fonts/LibreBaskerville-SemiBold.ttf');
-    font-weight: 600;
+    font-family: 'Baskervville';
+    src: url('./fonts/Baskervville.ttf');
+    font-weight: 400 700;
 }
 
 h1, h2, h3, h4, h5, h6, ion-title, blockquote {
