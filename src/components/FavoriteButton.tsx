@@ -20,7 +20,7 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({ oracleId, favorite }) =
       else db.favorites.put({ oracleId });
     }}
   >
-    <IonIcon slot="icon-only" icon={favorite ? star : starOutline} className={favorite ? 'favorite-icon' : undefined} />
+    <IonIcon slot="icon-only" icon={favorite ? star : starOutline} />
   </IonButton>
 );
 

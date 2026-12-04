@@ -1,3 +1,5 @@
-.favorite-icon {
-  color: var(--color-favorite);
+/* ----- Styles étoile ----- */
+/* Étoile pleine ou vide, toujours de la couleur des favoris */
+.favorite-button {
+  --color: var(--color-favorite);
 }

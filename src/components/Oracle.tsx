@@ -1,5 +1,5 @@
 import { IonCard, IonCardContent } from '@ionic/react';
-import { categoryStyle, type Oracle as OracleModel } from '../models';
+import type { Oracle as OracleModel } from '../models';
 import FavoriteButton from './FavoriteButton';
 import './Oracle.css';
 
@@ -10,9 +10,9 @@ interface ContainerProps {
 }
 
 const Oracle: React.FC<ContainerProps> = ({ oracle, favorite, onOpen }) => (
-  <IonCard className="oracle-card" style={categoryStyle(oracle.category)} onClick={onOpen}>
+  <IonCard className="oracle-card" onClick={onOpen}>
     <FavoriteButton oracleId={oracle.id} favorite={favorite} />
-    <IonCardContent>{oracle.name}</IonCardContent>
+    <IonCardContent className="oracle-name">{oracle.name}</IonCardContent>
   </IonCard>
 );
 

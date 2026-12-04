@@ -33,6 +33,13 @@
     padding-top: var(--space-l);
 }
 
+/* ----- Styles bannière ----- */
+/* Vague verte en haut de page, qui déborde de l'écran comme dans la maquette (454px de large pour 393px) */
+.wave-banner {
+    margin: calc(-1 * var(--ion-padding)) calc(-1 * var(--ion-padding)) 0;
+    background: url('../assets/wave.svg') 75% bottom / 115.5% auto no-repeat;
+}
+
 /* ----- Styles texte ----- */
 body {
     font-size: var(--font-size-text);
@@ -133,6 +140,18 @@ ion-back-button {
     --padding-bottom: var(--space-xs);
     font-family: var(--font-title);
     font-size: var(--font-size-text);
+}
+
+/* ----- Styles oracle ----- */
+/* Encadré parchemin : oracle cité dans un chapitre, et résultat d'un tirage */
+.tiptap blockquote,
+.oracle-result {
+    padding: var(--space-l);
+    background: url('../assets/parchment.jpg') center / 100% 100%;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-regular);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
 }
 
 /* ----- Styles cartes ----- */

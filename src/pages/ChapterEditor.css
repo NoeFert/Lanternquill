@@ -30,15 +30,9 @@
 }
 
 /* ----- Styles oracle ----- */
-/* Citation / oracle : encadré parchemin */
+/* Citation / oracle : le fond parchemin est dans global.css */
 .tiptap blockquote {
   margin: var(--space-xl) 0;
-  padding: var(--space-l);
-  background: url('../assets/parchment.jpg') center / 100% 100%;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-regular);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
 }
 
 .tiptap blockquote p {

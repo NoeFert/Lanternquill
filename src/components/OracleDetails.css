@@ -1,12 +1,24 @@
+/* ----- Styles texte ----- */
 .oracle-title {
-  font-size: var(--font-size-title);
-  color: var(--ion-text-color);
+  margin: var(--space-xl) 0 var(--space-m);
 }
 
+.oracle-result-label {
+  margin: var(--space-xxl) 0 var(--space-m);
+}
+
+/* ----- Styles liste des options ----- */
+.oracle-options-toggle {
+  --color: var(--color-dark-green);
+  --padding-start: 0;
+  font-size: var(--font-size-indications);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+}
+
+/* ----- Styles résultat ----- */
+/* Le fond parchemin est dans global.css */
 .oracle-result {
-  margin: var(--space-xl) 0 var(--space-l);
-  padding: var(--space-m);
-  border: 1px solid var(--ion-color-medium);
-  border-radius: var(--radius);
-  font-family: var(--font-title);
+  margin: 0 0 var(--space-xxl);
+  text-align: center;
 }

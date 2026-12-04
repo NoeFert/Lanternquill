@@ -16,7 +16,6 @@ http://ionicframework.com/docs/theming/ */
   --font-size-main-title: 38px;
   --font-size-title: 30px;
   --font-size-section-title: 20px;
-  --font-size-card-title: 18px;
   --font-size-text: 15px;
   --font-size-small: 13px;
   --font-size-indications: 12px;
@@ -25,6 +24,7 @@ http://ionicframework.com/docs/theming/ */
   /* ----- Couleurs ----- */
   --color-parchment-light: rgb(255, 253, 251);
   --color-parchment-dark: rgb(163, 146, 114);
+  --color-parchment-border: rgb(221, 211, 191);
   --color-dark-green: rgb(43, 99, 83);
   --color-slate: rgb(34, 56, 62);
   --color-favorite: rgb(217, 195, 104);
@@ -38,14 +38,6 @@ http://ionicframework.com/docs/theming/ */
   --gradient-main: linear-gradient(rgb(43, 78, 99), rgb(92, 150, 95));
   --gradient-beige: linear-gradient(rgb(243, 237, 226), rgb(238, 222, 193));
 
-  /* ----- Couleurs des catégories d'oracles ----- */
-  --color-basic: rgb(120, 105, 105);
-  --color-storyline: rgb(106, 170, 152);
-  --color-world: rgb(40, 150, 40);
-  --color-characters: rgb(70, 70, 200);
-  --color-event: rgb(220, 150, 30);
-  --color-inspiration: rgb(190, 110, 110);
-
   /* ----- Espacements (padding, margin, gap) ----- */
   --space-xxs: 3px;
   --space-xs: 5px;
@@ -57,6 +49,7 @@ http://ionicframework.com/docs/theming/ */
 
   /* ----- Arrondis ----- */
   --radius: 9px;
+  --radius-l: 15px;
   --radius-round: 50px;
 
   /* ----- Ombres ----- */

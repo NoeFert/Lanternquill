@@ -10,16 +10,15 @@ import {
   IonIcon,
   IonMenu,
   IonRow,
-  IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { arrowBack, helpCircle } from 'ionicons/icons';
+import { caretBack, close } from 'ionicons/icons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import Oracle from './Oracle';
 import OracleDetails from './OracleDetails';
 import FavoriteButton from './FavoriteButton';
 import { ORACLES } from '../data/oracles';
-import { ORACLE_CATEGORIES, categoryStyle, type Oracle as OracleModel, type OracleCategory } from '../models';
+import { ORACLE_CATEGORIES, type Oracle as OracleModel, type OracleCategory } from '../models';
 import { db } from '../db';
 import './OraclesMenu.css';
 
@@ -50,49 +49,47 @@ const OraclesMenu: React.FC<OraclesMenuProps> = ({ contentId, onInsert }) => {
 
   return (
     <IonMenu ref={menu} className="oracles-menu" menuId="oracles" side="end" type="overlay" contentId={contentId}>
-      <IonHeader className="ion-no-border">
-        <IonToolbar>
-          {/* Depuis le détail : retour à la liste. Depuis la liste : fermeture du panneau */}
-          <IonButtons slot="start">
-            <IonButton aria-label="Retour" onClick={() => (selected ? setSelected(undefined) : menu.current?.close())}>
-              <IonIcon slot="icon-only" icon={arrowBack} />
-            </IonButton>
-          </IonButtons>
-          {selected ? (
+      {/* Barre du haut uniquement dans le détail : la liste a sa propre bannière */}
+      {selected && (
+        <IonHeader className="ion-no-border">
+          <IonToolbar className="detail-toolbar">
+            <IonButtons slot="start">
+              <IonButton className="oracle-back" aria-label="Retour" onClick={() => setSelected(undefined)}>
+                <IonIcon slot="icon-only" icon={caretBack} />
+              </IonButton>
+            </IonButtons>
             <IonButtons slot="end">
               <FavoriteButton oracleId={selected.id} favorite={isFavorite(selected)} />
             </IonButtons>
-          ) : (
-            <>
-              <IonTitle>Oracles</IonTitle>
-              <IonButtons slot="end">
-                <IonButton aria-label="Aide">
-                  <IonIcon slot="icon-only" icon={helpCircle} />
-                </IonButton>
-              </IonButtons>
-            </>
-          )}
-        </IonToolbar>
-      </IonHeader>
+          </IonToolbar>
+        </IonHeader>
+      )}
       <IonContent className="ion-padding">
         {selected ? (
           <OracleDetails key={selected.id} oracle={selected} onInsert={onInsert && insert} />
         ) : (
           <>
-            <div className="category-filters">
-              {ORACLE_CATEGORIES.map((category) => (
-                <IonChip
-                  key={category.key}
-                  outline
-                  className={category.key === filter ? 'category-filter active' : 'category-filter'}
-                  style={categoryStyle(category.key)}
-                  onClick={() => setFilter(category.key === filter ? undefined : category.key)}
-                >
-                  {category.label}
+            <div className="wave-banner oracles-banner">
+              <IonButton className="oracles-close" fill="clear" color="dark" aria-label="Fermer" onClick={() => menu.current?.close()}>
+                <IonIcon slot="icon-only" icon={close} />
+              </IonButton>
+              <h1 className="main-title oracles-title">Oracles</h1>
+              <div className="category-filters">
+                <IonChip className={!filter ? 'category-filter active' : 'category-filter'} onClick={() => setFilter(undefined)}>
+                  Tous
                 </IonChip>
-              ))}
+                {ORACLE_CATEGORIES.map((category) => (
+                  <IonChip
+                    key={category.key}
+                    className={category.key === filter ? 'category-filter active' : 'category-filter'}
+                    onClick={() => setFilter(category.key === filter ? undefined : category.key)}
+                  >
+                    {category.label}
+                  </IonChip>
+                ))}
+              </div>
             </div>
-            <IonGrid>
+            <IonGrid className="oracles-grid">
               <IonRow>
                 {oracles.map((oracle) => (
                   <IonCol size="6" key={oracle.id}>

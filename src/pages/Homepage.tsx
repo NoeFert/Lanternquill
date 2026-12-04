@@ -17,7 +17,7 @@ const Homepage: React.FC = () => {
   return (
     <IonPage>
       <IonContent className="ion-padding">
-        <div className="home-banner">
+        <div className="wave-banner home-banner">
           <IonImg className="home-logo" src={logo} alt="Lanternquill" />
         </div>
 

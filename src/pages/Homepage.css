@@ -1,10 +1,7 @@
 /* ----- Styles bannière ----- */
-/* Vague qui déborde de l'écran, calée sur la maquette (454px de large pour un écran de 393px) */
 .home-banner {
-  margin: calc(-1 * var(--ion-padding)) calc(-1 * var(--ion-padding)) 0;
   padding-top: var(--space-xxl);
   aspect-ratio: 393 / 333;
-  background: url('../assets/wave.svg') 75% bottom / 115.5% auto no-repeat;
 }
 
 .home-logo {

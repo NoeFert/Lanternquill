@@ -25,7 +25,7 @@ const OracleDetails: React.FC<OracleDetailsProps> = ({ oracle, onInsert }) => {
   return (
     <>
       <h1 className="oracle-title">{oracle.name}</h1>
-      <IonButton fill="clear" size="small" color="dark" onClick={() => setExpanded(!expanded)}>
+      <IonButton className="oracle-options-toggle" fill="clear" size="small" onClick={() => setExpanded(!expanded)}>
         <IonIcon slot="start" icon={expanded ? caretUp : caretDown} />
         {expanded ? 'Fermer' : `Liste des options (${oracle.entries.length})`}
       </IonButton>
@@ -39,6 +39,7 @@ const OracleDetails: React.FC<OracleDetailsProps> = ({ oracle, onInsert }) => {
           ))}
         </IonList>
       )}
+      <p className="indications oracle-result-label">Résultat</p>
       <p className="oracle-result">{result}</p>
       <IonRow>
         <IonCol>

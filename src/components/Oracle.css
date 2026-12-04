@@ -1,17 +1,29 @@
+/* ----- Styles carte ----- */
 .oracle-card {
-  --background: var(--category-color);
-  --color: var(--ion-text-color);
+  --color: var(--color-text);
   margin: 0;
-  aspect-ratio: 1;
+  aspect-ratio: 158 / 132;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  background: var(--gradient-beige);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-popup);
 }
 
+/* Les mots passent à la ligne entiers, sans être coupés au milieu */
+.oracle-name {
+  padding: var(--space-s);
+  font-family: var(--font-oracle);
+  font-size: var(--font-size-text);
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* ----- Styles étoile ----- */
 .oracle-card .favorite-button {
-  --color: var(--color-white);
   position: absolute;
-  top: 0;
-  right: 0;
+  top: var(--space-xs);
+  right: var(--space-xs);
 }
