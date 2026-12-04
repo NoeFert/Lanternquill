@@ -1,26 +1,46 @@
+/* ----- Styles liste ----- */
 .chapters-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
-  padding-top: var(--space-m);
+  gap: var(--space-m);
+  padding: var(--space-l) 0;
 }
 
+/* ----- Styles carte ----- */
 .chapter-card {
+  --color: var(--color-text);
   margin: 0;
-  min-height: 72px;
+}
+
+/* Le padding est ici et non sur la carte : sinon la zone interne d'Ionic redessine le dégradé, en plus petit */
+.chapter-card-content {
+  padding: var(--space-l) var(--space-xs) var(--space-l) var(--space-xl);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+}
+
+.chapter-card-title {
+  margin: 0;
   font-size: var(--font-size-text);
-  border: 1px solid var(--ion-text-color);
-  border-radius: var(--radius);
 }
 
-/* Espace qui sépare le chapitre le plus récent des autres */
-.chapter-card-latest {
-  margin-bottom: var(--space-xl);
-}
-
-.chapters-empty {
+.chapter-card-number {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-indications);
+  font-weight: var(--font-weight-light);
   font-style: italic;
+  color: var(--color-slate);
+  text-transform: uppercase;
+}
+
+/* Bande en dégradé sur le bord gauche du chapitre le plus récent */
+.chapter-card-latest::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 11px;
+  background: var(--gradient-main);
 }

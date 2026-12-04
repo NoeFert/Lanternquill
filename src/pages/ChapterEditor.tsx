@@ -13,8 +13,10 @@ import {
   IonPage,
   IonPopover,
   IonToolbar,
+  useIonAlert,
+  useIonRouter,
 } from '@ionic/react';
-import { arrowBack, createOutline, ellipsisVertical, list, removeOutline } from 'ionicons/icons';
+import { caretBack, caretForward, ellipsisVertical, list, removeOutline } from 'ionicons/icons';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
@@ -28,6 +30,38 @@ import OraclesMenu from '../components/OraclesMenu';
 const ChapterEditor: React.FC = () => {
   const { id = '', chapterId = '' } = useParams<{ id: string; chapterId: string }>();
   const chapter = useLiveQuery(() => db.chapters.get(chapterId), [chapterId]);
+  const chapters = useLiveQuery(() => db.chapters.where('storyId').equals(id).sortBy('order'), [id]) ?? [];
+  // Numéro tiré de la place du chapitre dans le journal, comme dans la liste des chapitres
+  const chapterNumber = chapters.findIndex((c) => c.id === chapterId) + 1;
+  const previous = chapters[chapterNumber - 2];
+  const next = chapters[chapterNumber];
+  const router = useIonRouter();
+
+  // Remplace la page actuelle : la flèche retour ramène au journal, pas au chapitre précédent
+  const goToChapter = (targetId: string, direction: 'back' | 'forward') => {
+    router.push(`/stories/${id}/chapters/${targetId}`, direction, 'replace');
+  };
+
+  // Id propre à chaque chapitre : plusieurs pages de chapitre peuvent coexister pendant la navigation
+  const optionsId = `chapter-options-${chapterId}`;
+
+  const [presentAlert] = useIonAlert();
+
+  const deleteChapter = async () => {
+    await db.chapters.delete(chapterId);
+    router.push(`/stories/${id}`, 'back', 'pop');
+  };
+
+  const confirmDelete = () => {
+    presentAlert({
+      header: 'Supprimer ce chapitre ?',
+      message: 'Cette action est définitive.',
+      buttons: [
+        { text: 'Annuler', role: 'cancel' },
+        { text: 'Supprimer', role: 'destructive', handler: deleteChapter },
+      ],
+    });
+  };
 
   // Lecture par défaut, édition quand l'URL contient ?edit
   const [searchParams] = useSearchParams();
@@ -86,24 +120,29 @@ const ChapterEditor: React.FC = () => {
         onInsert={isEditing ? insertOracle : undefined}
       />
       <IonHeader className="ion-no-border">
-        <IonToolbar>
+        <IonToolbar className="detail-toolbar">
           <IonButtons slot="start">
-            <IonBackButton defaultHref={`/stories/${id}`} text="" icon={arrowBack} color="dark" />
+            <IonBackButton defaultHref={`/stories/${id}`} text="" icon={caretBack} />
           </IonButtons>
-          <IonButtons slot="end">
-            <IonButton id="chapter-options" aria-label="Plus d'options" color="dark">
-              <IonIcon slot="icon-only" icon={ellipsisVertical} />
-            </IonButton>
-          </IonButtons>
+          {/* Menu d'options uniquement en mode lecture */}
           {!isEditing && (
-            <IonPopover trigger="chapter-options" dismissOnSelect>
-              <IonList lines="none">
-                <IonItem button detail={false} onClick={() => setIsEditing(true)}>
-                  <IonIcon slot="start" icon={createOutline} />
-                  <IonLabel>Éditer</IonLabel>
-                </IonItem>
-              </IonList>
-            </IonPopover>
+            <>
+              <IonButtons slot="end">
+                <IonButton id={optionsId} aria-label="Plus d'options" color="dark">
+                  <IonIcon slot="icon-only" icon={ellipsisVertical} />
+                </IonButton>
+              </IonButtons>
+              <IonPopover className="options-menu" trigger={optionsId} dismissOnSelect>
+                <IonList lines="none">
+                  <IonItem button detail={false} onClick={() => setIsEditing(true)}>
+                    <IonLabel>Éditer</IonLabel>
+                  </IonItem>
+                  <IonItem button detail={false} onClick={confirmDelete}>
+                    <IonLabel>Supprimer</IonLabel>
+                  </IonItem>
+                </IonList>
+              </IonPopover>
+            </>
           )}
         </IonToolbar>
       </IonHeader>
@@ -112,6 +151,7 @@ const ChapterEditor: React.FC = () => {
       <IonContent id="chapter-content" className="ion-padding">
         {chapter && (
           <>
+            <p className="indications chapter-number">Chapitre {chapterNumber}</p>
             {isEditing ? (
               <h1 className="chapter-heading">
                 <input
@@ -129,11 +169,30 @@ const ChapterEditor: React.FC = () => {
         )}
       </IonContent>
 
+      {!isEditing && (
+        <IonFooter className="ion-no-border">
+          <div className="chapter-nav">
+            {previous && (
+              <IonButton fill="clear" onClick={() => goToChapter(previous.id, 'back')}>
+                <IonIcon slot="start" icon={caretBack} />
+                précédent
+              </IonButton>
+            )}
+            {next && (
+              <IonButton fill="clear" className="chapter-nav-next" onClick={() => goToChapter(next.id, 'forward')}>
+                suivant
+                <IonIcon slot="end" icon={caretForward} />
+              </IonButton>
+            )}
+          </div>
+        </IonFooter>
+      )}
+
       {isEditing && (
         <IonFooter className="ion-no-border">
           <div className="oracle-row">
             <IonMenuToggle menu="oracles" autoHide={false}>
-              <IonButton className="button-primary">Demander à l'oracle</IonButton>
+              <IonButton className="button-primary">Demander aux oracles</IonButton>
             </IonMenuToggle>
           </div>
           <div className="editor-tools">

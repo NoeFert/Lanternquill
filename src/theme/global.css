@@ -24,6 +24,15 @@
     font-weight: 400 700;
 }
 
+/* ----- Styles en-tête ----- */
+/* Barre du haut des pages de détail : flèche retour et menu d'options */
+.detail-toolbar {
+    --background: var(--ion-background-color);
+    --padding-start: var(--space-s);
+    --padding-end: var(--space-s);
+    padding-top: var(--space-l);
+}
+
 /* ----- Styles texte ----- */
 body {
     font-size: var(--font-size-text);
@@ -96,6 +105,34 @@ ion-button.button-secondary {
     font-size: 24px;
     color: var(--color-dark-green);
     --ionicon-stroke-width: 21px;
+}
+
+ion-back-button {
+    --color: var(--color-parchment-dark);
+}
+
+/* ----- Styles menus ----- */
+.options-menu {
+    --width: auto;
+    --box-shadow: var(--shadow-popup);
+}
+
+.options-menu::part(content) {
+    border-radius: var(--radius);
+}
+
+.options-menu ion-list {
+    padding: var(--space-xs) 0;
+}
+
+.options-menu ion-item {
+    --min-height: auto;
+    --padding-start: var(--space-s);
+    --inner-padding-end: var(--space-s);
+    --padding-top: var(--space-xs);
+    --padding-bottom: var(--space-xs);
+    font-family: var(--font-title);
+    font-size: var(--font-size-text);
 }
 
 /* ----- Styles cartes ----- */

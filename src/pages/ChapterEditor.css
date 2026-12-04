@@ -1,12 +1,10 @@
-/* Zone d'écriture de Tiptap, sans contour au focus */
-.tiptap {
-  outline: none;
+/* ----- Styles titre ----- */
+.chapter-number {
+  margin: var(--space-l) 0 var(--space-xs);
 }
 
 .chapter-heading {
-  text-align: center;
-  font-size: var(--font-size-title);
-  color: var(--color-dark-green);
+  margin: 0 0 var(--space-xl);
 }
 
 /* Champ de titre qui garde l'apparence du h1 qui l'entoure */
@@ -20,29 +18,25 @@
   text-align: inherit;
 }
 
-.oracle-row {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 var(--space-m);
+/* ----- Styles texte ----- */
+/* Zone d'écriture de Tiptap, sans contour au focus */
+.tiptap {
+  outline: none;
+  font-weight: var(--font-weight-light);
 }
 
-/* Les outils défilent horizontalement s'ils dépassent la largeur de l'écran */
-.editor-tools {
-  display: flex;
-  overflow-x: auto;
+.tiptap p {
+  margin: 0 0 var(--space-m);
 }
 
-.editor-tools ion-button {
-  flex-shrink: 0;
-}
-
-/* Citation / oracle : encadré beige (en attendant l'image de parchemin) */
+/* ----- Styles oracle ----- */
+/* Citation / oracle : encadré parchemin */
 .tiptap blockquote {
-  margin: var(--space-l) 0;
-  padding: var(--space-m);
-  background: var(--gradient-beige);
-  color: var(--color-dark-green);
+  margin: var(--space-xl) 0;
+  padding: var(--space-l);
+  background: url('../assets/parchment.jpg') center / 100% 100%;
   font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
@@ -53,8 +47,57 @@
 
 /* Dernière ligne, quand il y en a plusieurs : l'origine de la citation */
 .tiptap blockquote p:last-child:not(:first-child) {
-  margin-top: var(--space-xs);
+  margin-top: var(--space-s);
   text-align: right;
   font-size: var(--font-size-xsmall);
-  color: var(--ion-color-medium);
+  font-weight: var(--font-weight-light);
+  font-style: italic;
+  color: var(--color-dark-green);
+  text-transform: uppercase;
+}
+
+/* ----- Styles navigation ----- */
+.chapter-nav {
+  display: flex;
+  padding: var(--space-s) var(--space-m) var(--space-l);
+}
+
+.chapter-nav ion-button {
+  --color: var(--color-parchment-dark);
+  font-size: var(--font-size-section-title);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.chapter-nav ion-icon {
+  font-size: var(--font-size-indications);
+}
+
+/* Reste à droite même quand il n'y a pas de bouton « précédent » */
+.chapter-nav-next {
+  margin-left: auto;
+}
+
+/* ----- Styles mode édition ----- */
+.oracle-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-xs) var(--space-m);
+}
+
+/* Les outils défilent horizontalement s'ils dépassent la largeur de l'écran */
+.editor-tools {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 var(--space-s) var(--space-xs);
+}
+
+.editor-tools ion-button {
+  flex-shrink: 0;
+  --color: var(--color-dark-green);
+  --border-radius: var(--radius);
+  font-family: var(--font-title);
+  font-size: var(--font-size-text);
+  text-transform: none;
+  letter-spacing: 0;
 }

@@ -1,17 +1,14 @@
-.detail-toolbar {
-  --background: var(--ion-background-color);
-}
-
+/* ----- Styles texte ----- */
 .story-title {
-  margin: var(--space-m) 0 var(--space-l);
+  margin: var(--space-xl) 0 var(--space-xxl);
 }
 
 .story-description {
-  font-style: italic;
-  font-size: var(--font-size-text);
-  margin: 0 0 var(--space-xxl);
+  margin: var(--space-m) 0 var(--space-xxl);
+  white-space: pre-line;
 }
 
+/* ----- Styles chapitres ----- */
 .chapters-header {
   display: flex;
   align-items: center;

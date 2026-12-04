@@ -14,7 +14,7 @@ import {
   useIonAlert,
   useIonRouter,
 } from '@ionic/react';
-import { add, createOutline, ellipsisVertical, trashOutline } from 'ionicons/icons';
+import { add, caretBack, ellipsisVertical } from 'ionicons/icons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -73,7 +73,7 @@ const StoryDetail: React.FC = () => {
       <IonHeader className="ion-no-border">
         <IonToolbar className="detail-toolbar">
           <IonButtons slot="start">
-            <IonBackButton defaultHref="/stories" text="" />
+            <IonBackButton defaultHref="/stories" text="" icon={caretBack} />
           </IonButtons>
           <IonButtons slot="end">
             <IonButton id="story-options" aria-label="Plus d'options">
@@ -81,14 +81,12 @@ const StoryDetail: React.FC = () => {
             </IonButton>
           </IonButtons>
           {/* S'ouvre au clic sur le bouton dont l'id correspond à trigger */}
-          <IonPopover trigger="story-options" dismissOnSelect>
+          <IonPopover className="options-menu" trigger="story-options" dismissOnSelect>
             <IonList lines="none">
               <IonItem button detail={false} onClick={() => setIsEditOpen(true)}>
-                <IonIcon slot="start" icon={createOutline} />
-                <IonLabel>Modifier</IonLabel>
+                <IonLabel>Éditer</IonLabel>
               </IonItem>
-              <IonItem button detail={false} color="danger" onClick={confirmDelete}>
-                <IonIcon slot="start" icon={trashOutline} />
+              <IonItem button detail={false} onClick={confirmDelete}>
                 <IonLabel>Supprimer</IonLabel>
               </IonItem>
             </IonList>
@@ -98,12 +96,17 @@ const StoryDetail: React.FC = () => {
 
       <IonContent className="ion-padding">
         <h1 className="story-title">{story?.title}</h1>
-        {story?.description && <p className="story-description">« {story.description} »</p>}
+        {story?.description && (
+          <>
+            <p className="indications">Résumé</p>
+            <p className="text-italic story-description">{story.description}</p>
+          </>
+        )}
 
         <div className="chapters-header">
-          <h2>Plus récent</h2>
+          <h2>Derniers chapitres</h2>
           <IonButton fill="clear" aria-label="Nouveau chapitre" onClick={addChapter}>
-            <IonIcon slot="icon-only" icon={add} />
+            <IonIcon slot="icon-only" icon={add} className="add-icon" />
           </IonButton>
         </div>
         <ChaptersListContainer chapters={chapters} />
