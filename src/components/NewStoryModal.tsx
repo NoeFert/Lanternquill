@@ -63,7 +63,7 @@ const NewStoryModal: React.FC<NewStoryModalProps> = ({ isOpen, onClose, story })
           <IonButtons slot="start">
             <IonButton onClick={close}>Annuler</IonButton>
           </IonButtons>
-          <IonTitle>{story ? "Modifier l'histoire" : 'Nouvelle histoire'}</IonTitle>
+          <IonTitle>{story ? 'Modifier le journal' : 'Nouveau journal'}</IonTitle>
           <IonButtons slot="end">
             <IonButton strong onClick={save} disabled={!title.trim()}>
               {story ? 'Enregistrer' : 'Créer'}
@@ -83,7 +83,7 @@ const NewStoryModal: React.FC<NewStoryModalProps> = ({ isOpen, onClose, story })
           label="Description"
           labelPlacement="stacked"
           autoGrow
-          placeholder="Décrivez votre histoire..."
+          placeholder="Décrivez votre journal..."
           value={description}
           onIonInput={(e) => setDescription(e.detail.value ?? '')}
         />

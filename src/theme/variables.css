@@ -29,6 +29,8 @@ http://ionicframework.com/docs/theming/ */
   --color-slate: rgb(34, 56, 62);
   --color-favorite: rgb(217, 195, 104);
   --color-book: rgb(101, 86, 75);
+  --color-book-crease-dark: rgba(169, 163, 163, 0.62);
+  --color-book-crease-light: rgba(255, 255, 255, 0.3);
   --color-text: rgb(0, 0, 0);
   --color-white: rgb(255, 255, 255);
 

@@ -90,6 +90,14 @@ ion-button.button-secondary {
     --border-color: transparent;
 }
 
+/* ----- Styles icônes ----- */
+/* Plus fin que l'icône Ionic par défaut, comme dans la maquette */
+.add-icon {
+    font-size: 24px;
+    color: var(--color-dark-green);
+    --ionicon-stroke-width: 21px;
+}
+
 /* ----- Styles cartes ----- */
 .parchment-card {
     background: var(--gradient-beige);

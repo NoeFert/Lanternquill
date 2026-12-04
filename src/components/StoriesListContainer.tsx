@@ -11,6 +11,7 @@ const StoriesListContainer: React.FC<ContainerProps> = ({ stories }) => {
     <div className="stories-grid">
       {stories.map((story) => (
         <IonCard key={story.id} className="story-card" button routerLink={`/stories/${story.id}`}>
+          <div className="story-cover" />
           <span>{story.title}</span>
         </IonCard>
       ))}

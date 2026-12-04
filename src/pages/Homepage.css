@@ -1,12 +1,25 @@
-.home-toolbar {
-  --background: var(--ion-background-color);
-  --padding-start: var(--space-m);
-  --padding-end: var(--space-xs);
-  padding-top: var(--space-l);
+/* ----- Styles bannière ----- */
+/* Vague qui déborde de l'écran, calée sur la maquette (454px de large pour un écran de 393px) */
+.home-banner {
+  margin: calc(-1 * var(--ion-padding)) calc(-1 * var(--ion-padding)) 0;
+  padding-top: var(--space-xxl);
+  aspect-ratio: 393 / 333;
+  background: url('../assets/wave.svg') 75% bottom / 115.5% auto no-repeat;
 }
 
-.home-title {
-  font-size: var(--font-size-main-title);
-  font-weight: 500;
-  text-align: start;
+.home-logo {
+  width: 45%;
+  margin: 0 auto;
+}
+
+/* ----- Styles en-tête ----- */
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-l);
+}
+
+.home-header .main-title {
+  margin: 0;
 }

@@ -59,7 +59,7 @@ const StoryDetail: React.FC = () => {
 
   const confirmDelete = () => {
     presentAlert({
-      header: 'Supprimer cette histoire ?',
+      header: 'Supprimer ce journal ?',
       message: 'Ses chapitres et ses trackers seront aussi supprimés. Cette action est définitive.',
       buttons: [
         { text: 'Annuler', role: 'cancel' },
