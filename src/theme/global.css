@@ -33,6 +33,14 @@
     padding-top: var(--space-l);
 }
 
+/* ----- Styles mise en page ----- */
+/* Colonne de lecture centrée sur grand écran : la marge s'agrandit au-delà de --content-max-width.
+   Placé dans global.css, chargé après le padding.css d'Ionic qui définit aussi ces variables */
+.reading-content {
+    --padding-start: max(var(--ion-padding), calc((100% - var(--content-max-width)) / 2));
+    --padding-end: max(var(--ion-padding), calc((100% - var(--content-max-width)) / 2));
+}
+
 /* ----- Styles bannière ----- */
 /* Vague verte en haut de page, qui déborde de l'écran comme dans la maquette (454px de large pour 393px) */
 .wave-banner {

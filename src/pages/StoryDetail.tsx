@@ -102,7 +102,7 @@ const StoryDetail: React.FC = () => {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent className="ion-padding">
+      <IonContent className="ion-padding reading-content">
         <h1 className="story-title">{story?.title}</h1>
         {story?.description && (
           <>

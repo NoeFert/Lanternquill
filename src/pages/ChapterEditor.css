@@ -50,6 +50,15 @@
   text-transform: uppercase;
 }
 
+/* ----- Styles bas de page ----- */
+/* Même colonne centrée que le texte sur grand écran */
+.chapter-nav,
+.oracle-row,
+.editor-tools {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
 /* ----- Styles navigation ----- */
 .chapter-nav {
   display: flex;

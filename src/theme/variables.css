@@ -47,6 +47,10 @@ http://ionicframework.com/docs/theming/ */
   --space-xl: 32px;
   --space-xxl: 46px;
 
+  /* ----- Mise en page ----- */
+  /* Largeur maximale du contenu sur tablette et ordinateur */
+  --content-max-width: 720px;
+
   /* ----- Arrondis ----- */
   --radius: 9px;
   --radius-l: 15px;

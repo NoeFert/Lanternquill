@@ -9,12 +9,27 @@
   margin: 0 auto;
 }
 
+/* Tablette et ordinateur : vague large de la maquette desktop (1615px de large pour 1440px).
+   Double classe : plus précis que .wave-banner de global.css, qui redéfinit tout le fond */
+@media (min-width: 768px) {
+  .wave-banner.home-banner {
+    padding-top: var(--space-xl);
+    aspect-ratio: 1440 / 329;
+    background: url('../assets/wave-desktop.svg') 59% bottom / 112.2% auto no-repeat;
+  }
+
+  .home-logo {
+    width: max(120px, 12.2%);
+  }
+}
+
 /* ----- Styles en-tête ----- */
 .home-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: var(--space-l);
+  max-width: var(--content-max-width);
+  margin: var(--space-l) auto 0;
 }
 
 .home-header .main-title {

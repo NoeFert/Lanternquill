@@ -1,4 +1,9 @@
 /* ----- Styles panneau ----- */
+/* Tablette et ordinateur : panneau assez large pour deux colonnes de cartes lisibles */
+.oracles-menu {
+  --width: 400px;
+}
+
 /* Plein écran sur mobile */
 @media (max-width: 576px) {
   .oracles-menu {

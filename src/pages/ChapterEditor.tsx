@@ -151,7 +151,7 @@ const ChapterEditor: React.FC = () => {
       </IonHeader>
 
       {/* Toujours affiché : le menu des oracles a besoin de le trouver dès son ouverture */}
-      <IonContent id="chapter-content" className="ion-padding">
+      <IonContent id="chapter-content" className="ion-padding reading-content">
         {chapter && (
           <>
             <p className="indications chapter-number">Chapitre {chapterNumber}</p>
