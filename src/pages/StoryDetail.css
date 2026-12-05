@@ -1,3 +1,10 @@
+/* ----- Styles alerte ----- */
+/* DEV : brouillon du guide, à retirer avant la mise en production */
+.draft-warning {
+  margin: var(--space-l) 0 0;
+  box-shadow: none;
+}
+
 /* ----- Styles texte ----- */
 .story-title {
   margin: var(--space-xl) 0 var(--space-xxl);

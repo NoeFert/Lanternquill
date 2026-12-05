@@ -1,15 +1,20 @@
-// DEV UNIQUEMENT : brouillon modifiable du guide, pour rédiger son contenu dans l'app.
+// DEV : brouillon modifiable du guide, pour rédiger son contenu dans l'app (aussi en bêta).
 // Tout ce fichier et ses usages (main.tsx, StoryDetail.tsx) sont à retirer avant la mise en production.
 import type { Story } from '../models';
 import { db } from '../db';
 import { GUIDE_CHAPTERS, GUIDE_STORY } from './guide';
 
 export const GUIDE_DRAFT_ID = 'guide-draft';
+const GUIDE_DRAFT_TITLE = 'TUTORIEL - rédaction';
 
-// Crée le brouillon à partir du guide, une seule fois : ensuite, les modifications sont conservées
+// Crée le brouillon à partir du guide, une seule fois : ensuite, les modifications sont conservées.
+// S'il existe déjà, seul son titre est remis à jour
 export async function addGuideDraft() {
-  if (await db.stories.get(GUIDE_DRAFT_ID)) return;
-  const story: Story = { ...GUIDE_STORY, id: GUIDE_DRAFT_ID, title: '--GUIDE-- (brouillon)', descending: false };
+  if (await db.stories.get(GUIDE_DRAFT_ID)) {
+    await db.stories.update(GUIDE_DRAFT_ID, { title: GUIDE_DRAFT_TITLE });
+    return;
+  }
+  const story: Story = { ...GUIDE_STORY, id: GUIDE_DRAFT_ID, title: GUIDE_DRAFT_TITLE, descending: false };
   await db.transaction('rw', [db.stories, db.chapters], async () => {
     await db.stories.add(story);
     await db.chapters.bulkAdd(
