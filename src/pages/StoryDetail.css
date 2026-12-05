@@ -15,6 +15,12 @@
   justify-content: space-between;
 }
 
+/* Titre et bouton d'ordre côte à côte, à gauche */
+.chapters-title {
+  display: flex;
+  align-items: center;
+}
+
 .chapters-header h2 {
   margin: 0;
 }

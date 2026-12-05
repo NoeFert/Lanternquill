@@ -2,6 +2,7 @@ export interface Story {
   id: string;
   title: string;
   description: string;
+  descending?: boolean; // ordre d'affichage des chapitres, croissant si absent
   createdAt: number;
   updatedAt: number;
 }

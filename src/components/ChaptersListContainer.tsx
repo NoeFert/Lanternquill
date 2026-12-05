@@ -18,6 +18,7 @@ import './ChaptersListContainer.css';
 interface ContainerProps {
   chapters: Chapter[];
   readOnly?: boolean;
+  descending?: boolean;
 }
 
 // Chapitre dont le menu est ouvert, et le clic qui l'a ouvert (pour placer le menu)
@@ -28,13 +29,15 @@ interface OpenMenu {
 
 const chapterLink = (chapter: Chapter) => `/stories/${chapter.storyId}/chapters/${chapter.id}`;
 
-const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly }) => {
+const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly, descending }) => {
   const [presentAlert] = useIonAlert();
   const router = useIonRouter();
   const [menu, setMenu] = useState<OpenMenu>();
 
-  // Du plus récent au plus ancien : le premier est mis en avant
-  const sorted = [...chapters].sort((a, b) => b.order - a.order);
+  // Numéro et chapitre le plus récent calculés dans l'ordre croissant, quel que soit l'ordre d'affichage
+  const ascending = [...chapters].sort((a, b) => a.order - b.order);
+  const latest = ascending[ascending.length - 1];
+  const sorted = descending ? [...ascending].reverse() : ascending;
 
   if (!sorted.length) {
     return <p className="text-italic">Aucun chapitre pour l'instant.</p>;
@@ -53,16 +56,16 @@ const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly })
 
   return (
     <div className="chapters-list">
-      {sorted.map((chapter, index) => (
+      {sorted.map((chapter) => (
         <IonCard
           key={chapter.id}
-          className={index === 0 ? 'chapter-card parchment-card chapter-card-latest' : 'chapter-card parchment-card'}
+          className={chapter === latest ? 'chapter-card parchment-card chapter-card-latest' : 'chapter-card parchment-card'}
           routerLink={chapterLink(chapter)}
         >
           <div className="chapter-card-content">
             <div>
               <p className="chapter-card-title">{chapter.title}</p>
-              <p className="chapter-card-number">Chapitre {sorted.length - index}</p>
+              <p className="chapter-card-number">Chapitre {ascending.indexOf(chapter) + 1}</p>
             </div>
             {/* Ouvre le menu sans déclencher l'ouverture du chapitre */}
             {!readOnly && (

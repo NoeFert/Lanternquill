@@ -14,7 +14,7 @@ import {
   useIonAlert,
   useIonRouter,
 } from '@ionic/react';
-import { add, caretBack, ellipsisVertical } from 'ionicons/icons';
+import { add, caretBack, ellipsisVertical, swapVertical } from 'ionicons/icons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -31,6 +31,9 @@ const StoryDetail: React.FC = () => {
   const chapters = useLiveQuery(() => db.chapters.where('storyId').equals(id).toArray(), [id]) ?? [];
 
   const [isEditOpen, setIsEditOpen] = useState(false);
+  // Ordre d'affichage des chapitres, enregistré dans chaque journal : croissant par défaut
+  const descending = story?.descending ?? false;
+  const toggleOrder = () => db.stories.update(id, { descending: !descending });
   const [presentAlert] = useIonAlert();
   const router = useIonRouter();
 
@@ -112,14 +115,26 @@ const StoryDetail: React.FC = () => {
         )}
 
         <div className="chapters-header">
-          <h2>Derniers chapitres</h2>
+          <div className="chapters-title">
+            <h2>Derniers chapitres</h2>
+            {!readOnly && (
+              <IonButton
+                fill="clear"
+                color="dark"
+                aria-label={descending ? 'Afficher par ordre croissant' : 'Afficher par ordre décroissant'}
+                onClick={toggleOrder}
+              >
+                <IonIcon slot="icon-only" icon={swapVertical} />
+              </IonButton>
+            )}
+          </div>
           {!readOnly && (
             <IonButton fill="clear" aria-label="Nouveau chapitre" onClick={addChapter}>
               <IonIcon slot="icon-only" icon={add} className="add-icon" />
             </IonButton>
           )}
         </div>
-        <ChaptersListContainer chapters={chapters} readOnly={readOnly} />
+        <ChaptersListContainer chapters={chapters} readOnly={readOnly} descending={descending} />
       </IonContent>
 
       <NewStoryModal isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} story={story} />
