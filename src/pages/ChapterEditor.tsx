@@ -25,6 +25,7 @@ import { useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import './ChapterEditor.css';
 import { db } from '../db';
+import { GUIDE_ID } from '../data/guide';
 import OraclesMenu from '../components/OraclesMenu';
 
 const ChapterEditor: React.FC = () => {
@@ -65,7 +66,9 @@ const ChapterEditor: React.FC = () => {
 
   // Lecture par défaut, édition quand l'URL contient ?edit
   const [searchParams] = useSearchParams();
-  const [isEditing, setIsEditing] = useState(searchParams.has('edit'));
+  // Le guide est en lecture seule : jamais d'édition ni de menu d'options
+  const readOnly = id === GUIDE_ID;
+  const [isEditing, setIsEditing] = useState(searchParams.has('edit') && !readOnly);
 
   const editor = useEditor(
     {
@@ -125,7 +128,7 @@ const ChapterEditor: React.FC = () => {
             <IonBackButton defaultHref={`/stories/${id}`} text="" icon={caretBack} />
           </IonButtons>
           {/* Menu d'options uniquement en mode lecture */}
-          {!isEditing && (
+          {!isEditing && !readOnly && (
             <>
               <IonButtons slot="end">
                 <IonButton id={optionsId} aria-label="Plus d'options" color="dark">

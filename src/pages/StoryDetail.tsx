@@ -22,6 +22,7 @@ import './StoryDetail.css';
 import ChaptersListContainer from '../components/ChaptersListContainer';
 import NewStoryModal from '../components/NewStoryModal';
 import { db } from '../db';
+import { GUIDE_ID } from '../data/guide';
 import type { Chapter } from '../models';
 
 const StoryDetail: React.FC = () => {
@@ -68,6 +69,9 @@ const StoryDetail: React.FC = () => {
     });
   };
 
+  // Le guide est en lecture seule : pas de menu d'options ni d'ajout de chapitre
+  const readOnly = id === GUIDE_ID;
+
   return (
     <IonPage>
       <IonHeader className="ion-no-border">
@@ -75,22 +79,26 @@ const StoryDetail: React.FC = () => {
           <IonButtons slot="start">
             <IonBackButton defaultHref="/stories" text="" icon={caretBack} />
           </IonButtons>
-          <IonButtons slot="end">
-            <IonButton id="story-options" aria-label="Plus d'options">
-              <IonIcon slot="icon-only" icon={ellipsisVertical} />
-            </IonButton>
-          </IonButtons>
-          {/* S'ouvre au clic sur le bouton dont l'id correspond à trigger */}
-          <IonPopover className="options-menu" trigger="story-options" dismissOnSelect>
-            <IonList lines="none">
-              <IonItem button detail={false} onClick={() => setIsEditOpen(true)}>
-                <IonLabel>Éditer</IonLabel>
-              </IonItem>
-              <IonItem button detail={false} onClick={confirmDelete}>
-                <IonLabel>Supprimer</IonLabel>
-              </IonItem>
-            </IonList>
-          </IonPopover>
+          {!readOnly && (
+            <>
+              <IonButtons slot="end">
+                <IonButton id="story-options" aria-label="Plus d'options">
+                  <IonIcon slot="icon-only" icon={ellipsisVertical} />
+                </IonButton>
+              </IonButtons>
+              {/* S'ouvre au clic sur le bouton dont l'id correspond à trigger */}
+              <IonPopover className="options-menu" trigger="story-options" dismissOnSelect>
+                <IonList lines="none">
+                  <IonItem button detail={false} onClick={() => setIsEditOpen(true)}>
+                    <IonLabel>Éditer</IonLabel>
+                  </IonItem>
+                  <IonItem button detail={false} onClick={confirmDelete}>
+                    <IonLabel>Supprimer</IonLabel>
+                  </IonItem>
+                </IonList>
+              </IonPopover>
+            </>
+          )}
         </IonToolbar>
       </IonHeader>
 
@@ -105,11 +113,13 @@ const StoryDetail: React.FC = () => {
 
         <div className="chapters-header">
           <h2>Derniers chapitres</h2>
-          <IonButton fill="clear" aria-label="Nouveau chapitre" onClick={addChapter}>
-            <IonIcon slot="icon-only" icon={add} className="add-icon" />
-          </IonButton>
+          {!readOnly && (
+            <IonButton fill="clear" aria-label="Nouveau chapitre" onClick={addChapter}>
+              <IonIcon slot="icon-only" icon={add} className="add-icon" />
+            </IonButton>
+          )}
         </div>
-        <ChaptersListContainer chapters={chapters} />
+        <ChaptersListContainer chapters={chapters} readOnly={readOnly} />
       </IonContent>
 
       <NewStoryModal isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} story={story} />

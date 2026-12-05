@@ -17,6 +17,7 @@ import './ChaptersListContainer.css';
 
 interface ContainerProps {
   chapters: Chapter[];
+  readOnly?: boolean;
 }
 
 // Chapitre dont le menu est ouvert, et le clic qui l'a ouvert (pour placer le menu)
@@ -27,7 +28,7 @@ interface OpenMenu {
 
 const chapterLink = (chapter: Chapter) => `/stories/${chapter.storyId}/chapters/${chapter.id}`;
 
-const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters }) => {
+const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly }) => {
   const [presentAlert] = useIonAlert();
   const router = useIonRouter();
   const [menu, setMenu] = useState<OpenMenu>();
@@ -64,18 +65,20 @@ const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters }) => {
               <p className="chapter-card-number">Chapitre {sorted.length - index}</p>
             </div>
             {/* Ouvre le menu sans déclencher l'ouverture du chapitre */}
-            <IonButton
-              fill="clear"
-              color="dark"
-              aria-label="Options du chapitre"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setMenu({ chapter, event: e.nativeEvent });
-              }}
-            >
-              <IonIcon slot="icon-only" icon={ellipsisVertical} />
-            </IonButton>
+            {!readOnly && (
+              <IonButton
+                fill="clear"
+                color="dark"
+                aria-label="Options du chapitre"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setMenu({ chapter, event: e.nativeEvent });
+                }}
+              >
+                <IonIcon slot="icon-only" icon={ellipsisVertical} />
+              </IonButton>
+            )}
           </div>
         </IonCard>
       ))}
