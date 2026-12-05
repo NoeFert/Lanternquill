@@ -70,21 +70,21 @@ const ChapterEditor: React.FC = () => {
   const readOnly = id === GUIDE_ID;
   const [isEditing, setIsEditing] = useState(searchParams.has('edit') && !readOnly);
 
-  // Hauteur du clavier : sur mobile, le clavier recouvre la page sans la réduire.
-  // On compare la hauteur de la page à la zone réellement visible (visualViewport)
-  const [keyboardOffset, setKeyboardOffset] = useState(0);
+  // Sur mobile, le clavier recouvre la page sans la réduire. En édition, la page prend donc
+  // la position et la taille de la zone réellement visible (visualViewport) : les outils restent
+  // juste au-dessus du clavier et le texte défile au-dessus d'eux
+  const [pageStyle, setPageStyle] = useState<CSSProperties>();
   useEffect(() => {
     const viewport = window.visualViewport;
     if (!isEditing || !viewport) return;
-    const update = () =>
-      setKeyboardOffset(Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop));
+    const update = () => setPageStyle({ top: viewport.offsetTop, height: viewport.height, bottom: 'auto' });
     update();
     viewport.addEventListener('resize', update);
     viewport.addEventListener('scroll', update);
     return () => {
       viewport.removeEventListener('resize', update);
       viewport.removeEventListener('scroll', update);
-      setKeyboardOffset(0);
+      setPageStyle(undefined);
     };
   }, [isEditing]);
 
@@ -134,7 +134,7 @@ const ChapterEditor: React.FC = () => {
   ];
 
   return (
-    <IonPage style={{ '--keyboard-offset': `${keyboardOffset}px` } as CSSProperties}>
+    <IonPage style={pageStyle}>
       {/* Insertion possible uniquement en mode édition */}
       <OraclesMenu
         contentId="chapter-content"
@@ -210,7 +210,7 @@ const ChapterEditor: React.FC = () => {
       )}
 
       {isEditing && (
-        <IonFooter className="ion-no-border editor-footer">
+        <IonFooter className="ion-no-border">
           <div className="oracle-row">
             <IonMenuToggle menu="oracles" autoHide={false}>
               <IonButton className="button-primary">Demander aux oracles</IonButton>
