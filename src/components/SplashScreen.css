@@ -1,0 +1,23 @@
+/* ----- Styles écran ----- */
+/* Recouvre toute l'app, puis disparaît en fondu après 1,2 s */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-main);
+  animation: splash-fade-out 0.4s ease 1.2s forwards;
+}
+
+@keyframes splash-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ----- Styles logo ----- */
+.splash-logo {
+  width: 230px;
+}

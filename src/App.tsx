@@ -4,6 +4,7 @@ import { IonReactRouter } from '@ionic/react-router';
 import Homepage from './pages/Homepage';
 import StoryDetail from './pages/StoryDetail';
 import ChapterEditor from './pages/ChapterEditor';
+import SplashScreen from './components/SplashScreen';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -40,6 +41,7 @@ setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
+    <SplashScreen />
     <IonReactRouter>
       <IonRouterOutlet>
         <Route path="/stories" element={<Homepage />} />
