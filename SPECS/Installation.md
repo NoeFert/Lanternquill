@@ -2,7 +2,7 @@
 
 LanternQuill est une application web (PWA) : elle s'installe directement depuis le navigateur, sans passer par l'App Store ni le Play Store. Une fois installée, elle a sa propre icône et fonctionne même sans connexion.
 
-Adresse de l'app : **[adresse de la bêta]**
+Adresse de l'app : **lanternquill.netlify.app**
 
 ## Sur iPhone / iPad
 
