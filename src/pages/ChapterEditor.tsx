@@ -21,7 +21,7 @@ import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import './ChapterEditor.css';
 import { db } from '../db';
@@ -70,6 +70,24 @@ const ChapterEditor: React.FC = () => {
   const readOnly = id === GUIDE_ID;
   const [isEditing, setIsEditing] = useState(searchParams.has('edit') && !readOnly);
 
+  // Hauteur du clavier : sur mobile, le clavier recouvre la page sans la réduire.
+  // On compare la hauteur de la page à la zone réellement visible (visualViewport)
+  const [keyboardOffset, setKeyboardOffset] = useState(0);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!isEditing || !viewport) return;
+    const update = () =>
+      setKeyboardOffset(Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop));
+    update();
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+      setKeyboardOffset(0);
+    };
+  }, [isEditing]);
+
   const editor = useEditor(
     {
       extensions: [StarterKit, Markdown],
@@ -116,7 +134,7 @@ const ChapterEditor: React.FC = () => {
   ];
 
   return (
-    <IonPage>
+    <IonPage style={{ '--keyboard-offset': `${keyboardOffset}px` } as CSSProperties}>
       {/* Insertion possible uniquement en mode édition */}
       <OraclesMenu
         contentId="chapter-content"
@@ -192,7 +210,7 @@ const ChapterEditor: React.FC = () => {
       )}
 
       {isEditing && (
-        <IonFooter className="ion-no-border">
+        <IonFooter className="ion-no-border editor-footer">
           <div className="oracle-row">
             <IonMenuToggle menu="oracles" autoHide={false}>
               <IonButton className="button-primary">Demander aux oracles</IonButton>

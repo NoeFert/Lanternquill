@@ -82,6 +82,17 @@
 }
 
 /* ----- Styles mode édition ----- */
+/* Outils collés au-dessus du clavier : remontés de sa hauteur (--keyboard-offset, calculée dans ChapterEditor.tsx) */
+.editor-footer {
+  transform: translateY(calc(-1 * var(--keyboard-offset, 0px)));
+}
+
+/* Le texte peut défiler au-dessus des outils remontés.
+   Sélecteur avec l'id : plus précis que .ion-padding d'Ionic, chargé après ce fichier */
+#chapter-content.ion-padding {
+  --padding-bottom: calc(var(--ion-padding) + var(--keyboard-offset, 0px));
+}
+
 .oracle-row {
   display: flex;
   justify-content: flex-end;
