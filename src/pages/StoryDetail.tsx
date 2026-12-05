@@ -12,6 +12,7 @@ import {
   IonPopover,
   IonToolbar,
   useIonAlert,
+  useIonToast,
   useIonRouter,
 } from '@ionic/react';
 import { add, caretBack, ellipsisVertical, swapVertical } from 'ionicons/icons';
@@ -23,6 +24,8 @@ import ChaptersListContainer from '../components/ChaptersListContainer';
 import NewStoryModal from '../components/NewStoryModal';
 import { db } from '../db';
 import { GUIDE_ID } from '../data/guide';
+// DEV : brouillon du guide, à retirer avant la mise en production
+import { GUIDE_DRAFT_ID, copyGuideContents } from '../data/guideDraft';
 import type { Chapter } from '../models';
 
 const StoryDetail: React.FC = () => {
@@ -35,6 +38,7 @@ const StoryDetail: React.FC = () => {
   const descending = story?.descending ?? false;
   const toggleOrder = () => db.stories.update(id, { descending: !descending });
   const [presentAlert] = useIonAlert();
+  const [presentToast] = useIonToast();
   const router = useIonRouter();
 
   const addChapter = async () => {
@@ -98,6 +102,19 @@ const StoryDetail: React.FC = () => {
                   <IonItem button detail={false} onClick={confirmDelete}>
                     <IonLabel>Supprimer</IonLabel>
                   </IonItem>
+                  {/* DEV : brouillon du guide, à retirer avant la mise en production */}
+                  {import.meta.env.DEV && id === GUIDE_DRAFT_ID && (
+                    <IonItem
+                      button
+                      detail={false}
+                      onClick={async () => {
+                        await copyGuideContents();
+                        presentToast({ message: 'GUIDE_CONTENTS copié', duration: 2000 });
+                      }}
+                    >
+                      <IonLabel>Copier (GUIDE_CONTENTS)</IonLabel>
+                    </IonItem>
+                  )}
                 </IonList>
               </IonPopover>
             </>

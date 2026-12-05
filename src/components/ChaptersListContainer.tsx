@@ -59,7 +59,7 @@ const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly, d
       {sorted.map((chapter) => (
         <IonCard
           key={chapter.id}
-          className={chapter === latest ? 'chapter-card parchment-card chapter-card-latest' : 'chapter-card parchment-card'}
+          className={chapter === latest && !readOnly ? 'chapter-card parchment-card chapter-card-latest' : 'chapter-card parchment-card'}
           routerLink={chapterLink(chapter)}
         >
           <div className="chapter-card-content">
