@@ -1,0 +1,9 @@
+/* ----- Styles texte ----- */
+.story-form-title {
+  margin: var(--space-l) 0 var(--space-xl);
+}
+
+/* ----- Styles boutons ----- */
+.story-form-buttons {
+  margin-top: var(--space-xl);
+}

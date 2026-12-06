@@ -91,7 +91,7 @@ const StoryDetail: React.FC = () => {
           {!readOnly && (
             <>
               <IonButtons slot="end">
-                <IonButton id="story-options" aria-label="Plus d'options">
+                <IonButton id="story-options" aria-label="Plus d'options" color="dark">
                   <IonIcon slot="icon-only" icon={ellipsisVertical} />
                 </IonButton>
               </IonButtons>

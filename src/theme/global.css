@@ -114,6 +114,30 @@ ion-button.button-secondary {
     --border-color: transparent;
 }
 
+/* ----- Styles formulaires ----- */
+.form-label {
+    margin: var(--space-l) 0 var(--space-xs);
+}
+
+/* Champ encadré de beige, vert foncé quand il est actif */
+.form-field {
+    --background: var(--color-white);
+    --color: var(--color-text);
+    --placeholder-color: var(--color-parchment-dark);
+    --placeholder-opacity: 1;
+    --padding-start: var(--space-s);
+    --padding-end: var(--space-s);
+    --highlight-color-focused: var(--color-dark-green);
+    --border-width: 0;
+    border: 2px solid rgb(180, 180, 180);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.form-field.has-focus {
+    border-color: var(--color-dark-green);
+}
+
 /* ----- Styles icônes ----- */
 /* Plus fin que l'icône Ionic par défaut, comme dans la maquette */
 .add-icon {
