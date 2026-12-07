@@ -1,5 +1,16 @@
 # Instructions pour Claude
 
+## Phase actuelle
+- Nous sommes en phase 4 : finetuning de la v1 et correction de bugs.
+- La liste des tâches de cette phase est suivie dans `SPECS/Finetuning.md`.
+- Les tâches sont traitées une par une, jamais toutes d'un coup. Pour chaque tâche :
+  1. Me poser des questions courtes si quelque chose n'est pas clair.
+  2. Identifier le problème et proposer des solutions.
+  3. Après mon choix, coder la solution retenue.
+  4. Mentionner les difficultés éventuellement rencontrées pendant l'étape 3.
+  5. Me proposer un nom de commit (sans rien commiter).
+- Je peux ajouter de nouvelles tâches au fil de la phase : les ajouter à `SPECS/Finetuning.md`.
+
 ## Périmètre
 - Fais uniquement les tâches demandées, n'ajoute rien de ta propre initiative.
 - N'importe rien sans me demander (aucune nouvelle dépendance, librairie ou module).
@@ -14,7 +25,6 @@
 - Vérifie que le code proposé correspond aux versions des librairies utilisées par l'app (voir `package.json`).
 
 ## Style
-- Nous sommes en phase 3 : intégration de la maquette Figma.
 - Toutes les variables (couleurs, marges, paddings, arrondis des angles, types de textes, etc.) sont centralisées et triées dans `src/theme/variables.css`.
 - Les styles globaux, réutilisables dans plusieurs zones du site, sont regroupés dans `src/theme/global.css`.
 - Dans chaque fichier CSS, les styles sont triés par catégorie avec des commentaires de séparation, par exemple :

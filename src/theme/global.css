@@ -192,3 +192,8 @@ ion-back-button {
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
 }
+
+/* ----- Styles utilitaires ----- */
+.hidden {
+    display: none !important;
+}
