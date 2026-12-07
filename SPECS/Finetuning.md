@@ -23,8 +23,8 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 
 ### Menu des chapitres
 
-- [ ] **Menu en mode édition** : le menu doit aussi être présent en mode édition. Seule l'option « Supprimer » est masquée dans ce mode (classe `.hidden`). Les autres fonctions du menu restent utilisables.
-- [ ] **Nombre de mots** : ajouter dans le menu des chapitres le nombre de mots du chapitre (style indication), visible dans les deux modes.
+- [x] **Menu en mode édition** : le menu doit aussi être présent en mode édition. Seule l'option « Éditer » n'est pas affichée dans ce mode (affichage conditionnel React). « Supprimer » reste utilisable.
+- [x] **Nombre de mots** : ajouter dans le menu d'options de l'éditeur/lecture le nombre de mots du chapitre (style indication, en bas du menu), visible dans les deux modes. Calcul sur le texte brut de l'éditeur.
 
 ### Date de modification
 

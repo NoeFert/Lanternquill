@@ -12,6 +12,7 @@ import {
   IonMenuToggle,
   IonPage,
   IonPopover,
+  IonText,
   IonToolbar,
   useIonAlert,
   useIonRouter,
@@ -121,6 +122,8 @@ const ChapterEditor: React.FC = () => {
       .run();
   };
 
+  const wordCount = editor.getText().split(/\s+/).filter(Boolean).length;
+
   const tools = [
     { label: 'Titre 1', content: 'H1', run: () => editor.chain().focus().toggleHeading({ level: 1 }).run() },
     { label: 'Titre 2', content: 'H2', run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
@@ -145,8 +148,7 @@ const ChapterEditor: React.FC = () => {
           <IonButtons slot="start">
             <IonBackButton defaultHref={`/stories/${id}`} text="" icon={caretBack} />
           </IonButtons>
-          {/* Menu d'options uniquement en mode lecture */}
-          {!isEditing && !readOnly && (
+          {!readOnly && (
             <>
               <IonButtons slot="end">
                 <IonButton id={optionsId} aria-label="Plus d'options" color="dark">
@@ -155,11 +157,18 @@ const ChapterEditor: React.FC = () => {
               </IonButtons>
               <IonPopover className="options-menu" trigger={optionsId} dismissOnSelect>
                 <IonList lines="none">
-                  <IonItem button detail={false} onClick={() => setIsEditing(true)}>
-                    <IonLabel>Éditer</IonLabel>
-                  </IonItem>
+                  {!isEditing && (
+                    <IonItem button detail={false} onClick={() => setIsEditing(true)}>
+                      <IonLabel>Éditer</IonLabel>
+                    </IonItem>
+                  )}
                   <IonItem button detail={false} onClick={confirmDelete}>
                     <IonLabel>Supprimer</IonLabel>
+                  </IonItem>
+                  <IonItem>
+                    <IonText className="indications">
+                      {wordCount.toLocaleString('fr-FR')} mot{wordCount > 1 ? 's' : ''}
+                    </IonText>
                   </IonItem>
                 </IonList>
               </IonPopover>

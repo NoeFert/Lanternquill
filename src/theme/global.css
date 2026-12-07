@@ -81,6 +81,7 @@ h2 {
 }
 
 .indications {
+    font-family: var(--font-text);
     font-size: var(--font-size-indications);
     color: var(--color-parchment-dark);
     text-transform: uppercase;
