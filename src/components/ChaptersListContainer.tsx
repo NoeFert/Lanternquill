@@ -11,7 +11,7 @@ import {
 } from '@ionic/react';
 import { ellipsisVertical } from 'ionicons/icons';
 import { useState } from 'react';
-import type { Chapter } from '../models';
+import { formatDate, type Chapter } from '../models';
 import { db } from '../db';
 import './ChaptersListContainer.css';
 
@@ -65,7 +65,7 @@ const ChaptersListContainer: React.FC<ContainerProps> = ({ chapters, readOnly, d
           <div className="chapter-card-content">
             <div>
               <p className="chapter-card-title">{chapter.title}</p>
-              <p className="chapter-card-number">Chapitre {ascending.indexOf(chapter) + 1}</p>
+              <p className="chapter-card-date">{!readOnly && formatDate(chapter.updatedAt)}</p>
             </div>
             {/* Ouvre le menu sans déclencher l'ouverture du chapitre */}
             {!readOnly && (

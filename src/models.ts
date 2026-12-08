@@ -72,3 +72,10 @@ export function getLabel(
 ): string {
   return list.find((item) => item.key === key)?.label ?? key;
 }
+
+// Format jj.mm.aa  00:00, avec deux espaces insécables pour qu'elles ne soient pas fusionnées à l'affichage
+export function formatDate(timestamp: number): string {
+  const date = new Date(timestamp);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${pad(date.getFullYear() % 100)}\u00A0\u00A0${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

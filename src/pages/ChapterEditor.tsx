@@ -26,6 +26,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import './ChapterEditor.css';
 import { db } from '../db';
+import { formatDate } from '../models';
 import { GUIDE_ID } from '../data/guide';
 import OraclesMenu from '../components/OraclesMenu';
 
@@ -181,14 +182,14 @@ const ChapterEditor: React.FC = () => {
       <IonContent id="chapter-content" className="ion-padding reading-content">
         {chapter && (
           <>
-            <p className="indications chapter-number">Chapitre {chapterNumber}</p>
+            <p className="indications chapter-date">{!readOnly && formatDate(chapter.updatedAt)}</p>
             {isEditing ? (
               <h1 className="chapter-heading">
                 <input
                   className="chapter-title"
                   defaultValue={chapter.title}
                   placeholder="Sans titre"
-                  onChange={(e) => db.chapters.update(chapterId, { title: e.target.value })}
+                  onChange={(e) => db.chapters.update(chapterId, { title: e.target.value, updatedAt: Date.now() })}
                 />
               </h1>
             ) : (

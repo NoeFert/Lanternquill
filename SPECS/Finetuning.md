@@ -28,7 +28,7 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 
 ### Date de modification
 
-- [ ] **Remplacer « CHAPITRE X »** : dans l'éditeur, la lecture et la liste des chapitres, remplacer l'indication « CHAPITRE X » par la date et l'heure de la dernière modification, au format `jj.mm.aa  00:00`.
+- [x] **Remplacer « CHAPITRE X »** : dans l'éditeur, la lecture et la liste des chapitres, remplacer l'indication « CHAPITRE X » par la date et l'heure de la dernière modification, au format `jj.mm.aa  00:00`. Le changement de titre compte comme une modification. Rien n'est affiché pour le guide.
 
 ### Design
 
