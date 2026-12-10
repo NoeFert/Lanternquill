@@ -128,6 +128,7 @@ ion-button.button-secondary {
     --placeholder-opacity: 1;
     --padding-start: var(--space-s);
     --padding-end: var(--space-s);
+    padding: 0 var(--space-xs);
     --highlight-color-focused: var(--color-dark-green);
     --border-width: 0;
     border: 2px solid rgb(180, 180, 180);

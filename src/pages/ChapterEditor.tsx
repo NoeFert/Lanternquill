@@ -95,7 +95,11 @@ const ChapterEditor: React.FC = () => {
       extensions: [StarterKit, Markdown],
       content: chapter?.content ?? '',
       contentType: 'markdown',
+      // Correcteur et majuscules automatiques du navigateur et du clavier mobile
+      editorProps: { attributes: { spellcheck: 'true', autocorrect: 'on', autocapitalize: 'sentences' } },
       editable: isEditing,
+      // Redessine la page à chaque changement de sélection : les outils actifs restent à jour
+      shouldRerenderOnTransaction: true,
       autofocus: isEditing ? 'end' : false,
       // Chaque modification est enregistrée en Markdown dans la base
       onUpdate: ({ editor }) => {
@@ -126,14 +130,14 @@ const ChapterEditor: React.FC = () => {
   const wordCount = editor.getText().split(/\s+/).filter(Boolean).length;
 
   const tools = [
-    { label: 'Titre 1', content: 'H1', run: () => editor.chain().focus().toggleHeading({ level: 1 }).run() },
-    { label: 'Titre 2', content: 'H2', run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
-    { label: 'Gras', content: <b>B</b>, run: () => editor.chain().focus().toggleBold().run() },
-    { label: 'Italique', content: <i>I</i>, run: () => editor.chain().focus().toggleItalic().run() },
-    { label: 'Barré', content: <s>S</s>, run: () => editor.chain().focus().toggleStrike().run() },
-    { label: 'Liste à puces', content: <IonIcon icon={list} />, run: () => editor.chain().focus().toggleBulletList().run() },
-    { label: 'Liste numérotée', content: '1.', run: () => editor.chain().focus().toggleOrderedList().run() },
-    { label: 'Citation', content: '❝', run: () => editor.chain().focus().toggleBlockquote().run() },
+    { label: 'Titre 1', content: 'H1', active: editor.isActive('heading', { level: 1 }), run: () => editor.chain().focus().toggleHeading({ level: 1 }).run() },
+    { label: 'Titre 2', content: 'H2', active: editor.isActive('heading', { level: 2 }), run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
+    { label: 'Gras', content: <b>B</b>, active: editor.isActive('bold'), run: () => editor.chain().focus().toggleBold().run() },
+    { label: 'Italique', content: <i>I</i>, active: editor.isActive('italic'), run: () => editor.chain().focus().toggleItalic().run() },
+    { label: 'Barré', content: <s>S</s>, active: editor.isActive('strike'), run: () => editor.chain().focus().toggleStrike().run() },
+    { label: 'Liste à puces', content: <IonIcon icon={list} />, active: editor.isActive('bulletList'), run: () => editor.chain().focus().toggleBulletList().run() },
+    { label: 'Liste numérotée', content: '1.', active: editor.isActive('orderedList'), run: () => editor.chain().focus().toggleOrderedList().run() },
+    { label: 'Citation', content: '❝', active: editor.isActive('blockquote'), run: () => editor.chain().focus().toggleBlockquote().run() },
     { label: 'Séparateur', content: <IonIcon icon={removeOutline} />, run: () => editor.chain().focus().setHorizontalRule().run() },
   ];
 
@@ -189,6 +193,9 @@ const ChapterEditor: React.FC = () => {
                   className="chapter-title"
                   defaultValue={chapter.title}
                   placeholder="Sans titre"
+                  spellCheck
+                  autoCorrect="on"
+                  autoCapitalize="sentences"
                   onChange={(e) => db.chapters.update(chapterId, { title: e.target.value, updatedAt: Date.now() })}
                 />
               </h1>
@@ -228,7 +235,13 @@ const ChapterEditor: React.FC = () => {
           </div>
           <div className="editor-tools">
             {tools.map((tool) => (
-              <IonButton key={tool.label} fill="clear" aria-label={tool.label} onClick={tool.run}>
+              <IonButton
+                key={tool.label}
+                fill="clear"
+                className={tool.active ? 'tool-active' : undefined}
+                aria-label={tool.label}
+                onClick={tool.run}
+              >
                 {tool.content}
               </IonButton>
             ))}

@@ -1,5 +1,5 @@
 <svg width="1615" height="370" viewBox="0 0 1615 370" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1023.79 288C929.591 281.333 624.941 288.4 159.968 370H0L99.5356 0H1569.46C1603.83 26 1651.94 100.1 1569.46 188.5C1486.99 276.9 1171.32 291.667 1023.79 288Z" fill="url(#paint0_linear_196_420)"/>
+<path d="M1023.79 288C929.591 281.333 624.941 288.4 159.968 370H0L0 0H1615V70.85C1619.29 103.68 1610.7 144.3 1569.46 188.5C1486.99 276.9 1171.32 291.667 1023.79 288Z" fill="url(#paint0_linear_196_420)"/>
 <defs>
 <linearGradient id="paint0_linear_196_420" x1="807.5" y1="0" x2="807.5" y2="370" gradientUnits="userSpaceOnUse">
 <stop stop-color="#2B4E63"/>

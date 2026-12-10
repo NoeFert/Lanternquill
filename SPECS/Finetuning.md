@@ -14,8 +14,8 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 
 ### Formulaires
 
-- [ ] **Correcteur orthographique inactif** : le correcteur automatique ne fonctionne pas sur le site (desktop, Android et iOS). Comprendre pourquoi et corriger.
-- [ ] **Padding du placeholder** : ajouter un petit écart (`space-xs`) entre le placeholder et les bords intérieurs gauche et droit des champs des formulaires.
+- [x] **Correcteur orthographique inactif** : le correcteur automatique ne fonctionne pas sur le site (desktop, Android et iOS). Comprendre pourquoi et corriger.
+- [x] **Padding du placeholder** : ajouter un petit écart (`space-xs`) entre le placeholder et les bords intérieurs gauche et droit des champs des formulaires.
 
 ### Styles globaux
 
@@ -32,10 +32,10 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 
 ### Design
 
-- [ ] **Vague verte** : corriger la forme de la vague verte pour avoir un angle droit sur les deux angles en haut de l'écran, en desktop et en mobile.
-- [ ] **Ombre des journaux** : adoucir l'effet d'ombre des journaux sur l'accueil.
+- [x] **Vague verte** : corriger la forme de la vague verte pour avoir un angle droit sur les deux angles en haut de l'écran, en desktop et en mobile.
+- [x] **Ombre des journaux** : adoucir l'effet d'ombre des journaux sur l'accueil.
 
 ## Tâches ajoutées en cours de phase
 
-- [x] **Contenu du guide** : supprimer la copie de rédaction du guide (`guideDraft.ts` et ses usages) et remplacer le contenu du vrai guide par le texte fourni (un seul chapitre). Au démarrage, les anciens chapitres du guide et le brouillon sont supprimés de la base, sans toucher aux journaux des utilisateurs.
-- [ ] **Outils actifs de l'éditeur** : en édition de chapitre, mettre un léger fond gris derrière les outils actifs (par exemple « Gras » quand le gras est activé).
+- [x] **Contenu du guide** : supprimer la copie de rédaction du guide (`guideDraft.ts` et ses usages) et remplacer le contenu du vrai guide par le texte fourni, en deux chapitres : « Explication du Solo jeu de rôle » et « Comment jouer ». Au démarrage, les anciens chapitres du guide et le brouillon sont supprimés de la base, sans toucher aux journaux des utilisateurs.
+- [x] **Outils actifs de l'éditeur** : en édition de chapitre, mettre un léger fond gris derrière les outils actifs (par exemple « Gras » quand le gras est activé).

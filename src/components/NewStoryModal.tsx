@@ -56,6 +56,9 @@ const NewStoryModal: React.FC<NewStoryModalProps> = ({ isOpen, onClose, story })
         <IonInput
           className="form-field"
           aria-label="Titre"
+          spellcheck
+          autocorrect
+          autocapitalize="sentences"
           placeholder="Titre de ton journal..."
           value={title}
           onIonInput={(e) => setTitle(e.detail.value ?? '')}
@@ -65,6 +68,8 @@ const NewStoryModal: React.FC<NewStoryModalProps> = ({ isOpen, onClose, story })
         <IonTextarea
           className="form-field text"
           aria-label="Résumé"
+          spellcheck
+          autocapitalize="sentences"
           autoGrow
           rows={4}
           placeholder="De quoi parle ton histoire ?"

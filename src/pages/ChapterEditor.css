@@ -104,3 +104,7 @@
   text-transform: none;
   letter-spacing: 0;
 }
+
+.editor-tools ion-button.tool-active {
+  --background: var(--color-tool-active);
+}
