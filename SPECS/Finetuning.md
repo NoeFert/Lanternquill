@@ -15,7 +15,7 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 ### Formulaires
 
 - [ ] **Correcteur orthographique inactif** : le correcteur automatique ne fonctionne pas sur le site (desktop, Android et iOS). Comprendre pourquoi et corriger.
-- [ ] **Padding du placeholder** : ajouter un `padding-left` de `space-xs` devant le placeholder des champs des formulaires.
+- [ ] **Padding du placeholder** : ajouter un petit écart (`space-xs`) entre le placeholder et les bords intérieurs gauche et droit des champs des formulaires.
 
 ### Styles globaux
 
@@ -37,4 +37,5 @@ Les tâches sont traitées une par une. Pour chaque tâche :
 
 ## Tâches ajoutées en cours de phase
 
-_Aucune pour l'instant._
+- [x] **Contenu du guide** : supprimer la copie de rédaction du guide (`guideDraft.ts` et ses usages) et remplacer le contenu du vrai guide par le texte fourni (un seul chapitre). Au démarrage, les anciens chapitres du guide et le brouillon sont supprimés de la base, sans toucher aux journaux des utilisateurs.
+- [ ] **Outils actifs de l'éditeur** : en édition de chapitre, mettre un léger fond gris derrière les outils actifs (par exemple « Gras » quand le gras est activé).
