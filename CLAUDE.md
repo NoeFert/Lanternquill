@@ -11,6 +11,8 @@
   5. Me proposer un nom de commit (sans rien commiter).
 - Je peux ajouter de nouvelles tâches au fil de la phase : les ajouter à `SPECS/Finetuning.md`.
 
+Nous avons terminé la v1 du projet.
+
 ## Périmètre
 - Fais uniquement les tâches demandées, n'ajoute rien de ta propre initiative.
 - N'importe rien sans me demander (aucune nouvelle dépendance, librairie ou module).
